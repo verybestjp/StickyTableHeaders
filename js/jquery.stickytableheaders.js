@@ -138,8 +138,12 @@ module.exports = function ($, window, undefined) {
 						.append(base.$scrollableOriginalHeader);
 
 					// 横にスクロールできるように、relativeにして、スクロールに反応させてleftを調整する
+					// 複製テーブルはスクロール幅を作るためだけのものなので非表示にする。
+					// スクロールバーの高さはOS・ブラウザで異なり（Macのオーバーレイ表示やFirefoxなど）、
+					// スクロールバーで隠しきれずにヘッダーの一部が見えてしまうため（CUSTOMER-4033）
 					base.$scrollableOriginalHeader.css({
 						'position': 'relative',
+						'visibility': 'hidden',
 					});
 
 					if (base.$optionalStickyHeaderHidden.length > 0) {
